@@ -2209,7 +2209,7 @@ Report generating algorithm: N/A
 
 **Extensions:**
 - **2a. The previous week is not an active week of the course section:**
-  - 2a1. The system sends no reminders for this course section (BR-active-weeks).
+  - 2a1. The system sends no reminders for this course section. A student may still submit a WAR for a week that is not active (BR-active-weeks), but the system reminds students only about active weeks.
   - 2a2. Use case ends.
 - **2b. The WAR due time has already passed:**
   - 2b1. The system sends no reminders for this course section, because the submission deadline has closed.
@@ -2233,7 +2233,7 @@ Report generating algorithm: N/A
 
 **Priority:**
 **Frequency of Use:** Once per active week for each course section.
-**Business Rules:** BR-active-weeks (reminders are sent only in an active week); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-student-lifecycle (a deactivated student is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours).
+**Business Rules:** BR-active-weeks (a WAR may be submitted for any week, but reminders cover only active weeks); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-student-lifecycle (a deactivated student is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours).
 
 **Associated Information:**
 - Previous week: The WAR due on a course section's WAR due day covers the week that ended before that due day, not the week the due day falls in.
