@@ -2189,26 +2189,26 @@ Report generating algorithm: N/A
 **Primary Actor:** system clock
 **Secondary Actors:** student, course admin, mail server
 **Trigger:** The WAR due day of a course section arrives.
-**Description:** On a course section's WAR due day, the system reminds each student who has not yet submitted a WAR for the current week, so that only the students who still owe a WAR are sent a reminder.
+**Description:** On a course section's WAR due day, the system reminds each student who has not yet submitted a WAR for the previous week, so that only the students who still owe a WAR are sent a reminder.
 
 **Preconditions:**
 - PRE-1. Weekly reminders are enabled in the system configuration.
 - PRE-2. The course section has a configured WAR due day and WAR due time.
 
 **Postconditions:**
-- POST-1. Each team-assigned student of the course section who had not submitted a WAR for the current week, and who was not sent a reminder in the previous 24 hours, has been sent one reminder email.
-- POST-2. No student who had submitted a WAR for the current week has been sent a reminder.
+- POST-1. Each team-assigned student of the course section who had not submitted a WAR for the previous week, and who was not sent a reminder in the previous 24 hours, has been sent one reminder email.
+- POST-2. No student who had submitted a WAR for the previous week has been sent a reminder.
 
 **Main Success Scenario:**
 1. The system clock reaches the WAR due day of a course section and triggers the system.
-2. The system confirms that the current week is an active week of the course section (BR-active-weeks) and that the WAR due time has not passed.
-3. The system identifies the students of the course section who are assigned to a team (BR-team-assignment-required) and who have not submitted a WAR for the current week, according to the "Has not submitted" definition in the Associated Information of this use case.
+2. The system confirms that the previous week is an active week of the course section (BR-active-weeks) and that the WAR due time has not passed.
+3. The system identifies the students of the course section who are assigned to a team (BR-team-assignment-required) and who have not submitted a WAR for the previous week, according to the "Has not submitted" definition in the Associated Information of this use case.
 4. The system removes from that list every student who was sent a reminder in the previous 24 hours (BR-reminder-cooldown).
 5. The system emails each remaining student a reminder according to the "Reminder content" defined in the Associated Information of this use case.
 6. Use case ends.
 
 **Extensions:**
-- **2a. The current week is not an active week of the course section:**
+- **2a. The previous week is not an active week of the course section:**
   - 2a1. The system sends no reminders for this course section (BR-active-weeks).
   - 2a2. Use case ends.
 - **2b. The WAR due time has already passed:**
@@ -2217,7 +2217,7 @@ Report generating algorithm: N/A
 - **3a. A student is not assigned to a team:**
   - 3a1. The system excludes the student from the reminder list (BR-team-assignment-required).
   - 3a2. The use case continues at step 3 with the remaining students.
-- **3b. A student created activities for the current week and then deleted all of them before the run:**
+- **3b. A student created activities for the previous week and then deleted all of them before the run:**
   - 3b1. The system evaluates the student's WAR as it stands at the time of the run, treats her as not having submitted, and keeps her on the reminder list.
   - 3b2. The use case continues at step 4.
 - **4a. A student was sent a reminder in the previous 24 hours:**
@@ -2233,8 +2233,9 @@ Report generating algorithm: N/A
 **Business Rules:** BR-active-weeks (reminders are sent only in an active week); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours).
 
 **Associated Information:**
-- Has not submitted: At the time of the run, a student has not submitted a WAR when she has no activity for the current week that was created before the WAR due time. Activity status does not affect this: an activity with status IN_PROGRESS counts as submitted, because a single activity can run for several weeks before it is COMPLETED.
-- Reminder content: The student's name, the current week, the course section name, and the WAR due time.
+- Previous week: The WAR due on a course section's WAR due day covers the week that ended before that due day, not the week the due day falls in.
+- Has not submitted: At the time of the run, a student has not submitted a WAR when she has no activity for the previous week that was created before the WAR due time. Activity status does not affect this: an activity with status IN_PROGRESS counts as submitted, because a single activity can run for several weeks before it is COMPLETED.
+- Reminder content: The student's name, the previous week, the course section name, and the WAR due time.
 - Delivery failure: A rejected address is retried once and then reported to the course admin (extension 5a); a failure for one student does not stop the reminders to the other students.
 
 **Related Use Cases:** UC-WAR-manage-activities
