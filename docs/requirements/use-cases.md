@@ -2181,6 +2181,71 @@ Report generating algorithm: N/A
 **Assumptions:**
 **Open Issues:**
 
+### **UC-WAR-remind-non-submitters: The system clock triggers a reminder to students who have not submitted a WAR or a peer evaluation**
+
+**UC ID and Name:** UC-WAR-remind-non-submitters: Remind students who have not submitted a WAR or a peer evaluation
+**Created By:**
+**Date Created:**
+**Primary Actor:** system clock
+**Secondary Actors:** student, course admin, mail server
+**Trigger:** The WAR due day or the peer evaluation due day of a course section arrives.
+**Description:** On a course section's WAR due day or peer evaluation due day, the system reminds each student who has not yet submitted the item due that day for the previous week, so that only the students who still owe a WAR or a peer evaluation are sent a reminder.
+
+**Preconditions:**
+- PRE-1. Weekly reminders are enabled in the system configuration.
+- PRE-2. The course section has a configured WAR due day and WAR due time, and a configured peer evaluation due day and peer evaluation due time.
+
+**Postconditions:**
+- POST-1. Each team-assigned student of the course section who had not submitted an item due that day for the previous week, and who was not sent a reminder in the previous 24 hours, has been sent one reminder email listing the items she has not submitted.
+- POST-2. No student has been sent a reminder for an item she had already submitted for the previous week.
+
+**Main Success Scenario:**
+1. The system clock reaches the WAR due day or the peer evaluation due day of a course section and triggers the system.
+2. The system determines which items are due that day for the course section: a WAR, a peer evaluation, or both. For each item, the system confirms that the previous week is an active week of the course section (BR-active-weeks) and that the item's due time has not passed.
+3. The system identifies the students of the course section who are assigned to a team (BR-team-assignment-required) and who have not submitted at least one item due that day for the previous week, according to the "Has not submitted" definition in the Associated Information of this use case.
+4. The system removes from that list every student who was sent a reminder in the previous 24 hours (BR-reminder-cooldown).
+5. The system emails each remaining student a reminder according to the "Reminder content" defined in the Associated Information of this use case.
+6. Use case ends.
+
+**Extensions:**
+- **2a. The previous week is not an active week of the course section:**
+  - 2a1. The system sends no reminders for this course section. A student may still submit a WAR for a week that is not active, but she may not submit a peer evaluation for one (BR-active-weeks); the system reminds students only about active weeks.
+  - 2a2. Use case ends.
+- **2b. The due time of an item due that day has already passed:**
+  - 2b1. The system drops that item from the reminder, because its submission deadline has closed.
+  - 2b2. If no item due that day remains, the system sends no reminders for this course section and the use case ends; otherwise the use case continues at step 3 with the remaining items.
+- **3a. A student is not assigned to a team:**
+  - 3a1. The system excludes the student from the reminder list (BR-team-assignment-required).
+  - 3a2. The use case continues at step 4 with the remaining students.
+- **3b. A student created activities for the previous week and then deleted all of them before the run:**
+  - 3b1. The system evaluates the student's WAR as it stands at the time of the run, treats her as not having submitted, and keeps her on the reminder list. A deleted activity leaves no record, so this student is indistinguishable from one who never submitted; this extension states that outcome rather than a separate system behavior.
+  - 3b2. The use case continues at step 4.
+- **3c. A student's account is deactivated:**
+  - 3c1. The system excludes the student from the reminder list, because a deactivated student cannot log in to submit a WAR or a peer evaluation (BR-student-lifecycle).
+  - 3c2. The use case continues at step 4 with the remaining students.
+- **4a. A student was sent a reminder in the previous 24 hours:**
+  - 4a1. The system does not send the student another reminder (BR-reminder-cooldown).
+  - 4a2. The use case continues at step 5 with the remaining students.
+- **5a. The mail server rejects a student's email address:**
+  - 5a1. The system retries sending the reminder to that student once.
+  - 5a2. If the retry is also rejected, the system notifies the course admin of the course section, naming the student whose reminder could not be delivered. The notice goes only to that course admin (BR-section-scoped-access, CO-ferpa).
+  - 5a3. The use case continues at step 5 with the remaining students.
+
+**Priority:**
+**Frequency of Use:** Up to twice per active week for each course section, once on each due day.
+**Business Rules:** BR-active-weeks (a WAR may be submitted for any week and a peer evaluation only for an active week, but reminders cover only active weeks); BR-evaluation-submission-window (a peer evaluation is submitted for the previous week); BR-team-assignment-required (a student on no team does not author a WAR or a peer evaluation, so she is not reminded); BR-student-lifecycle (a deactivated student is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours); BR-section-scoped-access (a failed-delivery notice names a student only to the course admin of her course section); CO-ferpa.
+
+**Associated Information:**
+- Previous week: The WAR due on a course section's WAR due day covers the week that ended before that due day, not the week the due day falls in. A peer evaluation likewise covers the previous week (BR-evaluation-submission-window).
+- Has not submitted (WAR): At the time of the run, a student has not submitted a WAR when she has no activity for the previous week that was created before the WAR due time. Activity status does not affect this: an activity with status IN_PROGRESS counts as submitted, because a single activity can run for several weeks before it is COMPLETED.
+- Has not submitted (peer evaluation): At the time of the run, a student has not submitted a peer evaluation when she has not submitted a peer evaluation of each member of her team for the previous week.
+- Reminder content: One email per student, containing the student's name, the previous week, the course section name, and, for each item she has not submitted, the item and its due time. An item she has already submitted is not listed.
+- Delivery failure: A rejected address is retried once and then reported to the course admin (extension 5a); a failure for one student does not stop the reminders to the other students.
+
+**Related Use Cases:** UC-WAR-manage-activities
+**Assumptions:**
+**Open Issues:**
+
 ## **Peer Evaluation**
 
 ### **UC-EVA-submit-evaluation: The student submits a peer evaluation for the previous week**
