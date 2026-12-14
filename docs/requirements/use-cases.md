@@ -2220,6 +2220,9 @@ Report generating algorithm: N/A
 - **3b. A student created activities for the previous week and then deleted all of them before the run:**
   - 3b1. The system evaluates the student's WAR as it stands at the time of the run, treats her as not having submitted, and keeps her on the reminder list.
   - 3b2. The use case continues at step 4.
+- **3c. A student's account is deactivated:**
+  - 3c1. The system excludes the student from the reminder list, because a deactivated student cannot log in to submit a WAR (BR-student-lifecycle).
+  - 3c2. The use case continues at step 4 with the remaining students.
 - **4a. A student was sent a reminder in the previous 24 hours:**
   - 4a1. The system does not send the student another reminder (BR-reminder-cooldown).
   - 4a2. The use case continues at step 5 with the remaining students.
@@ -2230,7 +2233,7 @@ Report generating algorithm: N/A
 
 **Priority:**
 **Frequency of Use:** Once per active week for each course section.
-**Business Rules:** BR-active-weeks (reminders are sent only in an active week); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours).
+**Business Rules:** BR-active-weeks (reminders are sent only in an active week); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-student-lifecycle (a deactivated student is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours).
 
 **Associated Information:**
 - Previous week: The WAR due on a course section's WAR due day covers the week that ended before that due day, not the week the due day falls in.
