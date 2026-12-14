@@ -2228,12 +2228,12 @@ Report generating algorithm: N/A
   - 4a2. The use case continues at step 5 with the remaining students.
 - **5a. The mail server rejects a student's email address:**
   - 5a1. The system retries sending the reminder to that student once.
-  - 5a2. If the retry is also rejected, the system notifies the course admin of the course section, naming the student whose reminder could not be delivered.
+  - 5a2. If the retry is also rejected, the system notifies the course admin of the course section, naming the student whose reminder could not be delivered. The notice goes only to that course admin (BR-section-scoped-access, CO-ferpa).
   - 5a3. The use case continues at step 5 with the remaining students.
 
 **Priority:**
 **Frequency of Use:** Once per active week for each course section.
-**Business Rules:** BR-active-weeks (a WAR may be submitted for any week, but reminders cover only active weeks); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-student-lifecycle (a deactivated student is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours).
+**Business Rules:** BR-active-weeks (a WAR may be submitted for any week, but reminders cover only active weeks); BR-team-assignment-required (a student on no team does not author a WAR, so she is not reminded); BR-student-lifecycle (a deactivated student is not reminded); BR-reminder-cooldown (a student is reminded at most once in 24 hours); BR-section-scoped-access (a failed-delivery notice names a student only to the course admin of her course section); CO-ferpa.
 
 **Associated Information:**
 - Previous week: The WAR due on a course section's WAR due day covers the week that ended before that due day, not the week the due day falls in.
