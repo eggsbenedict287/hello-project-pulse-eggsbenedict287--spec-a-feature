@@ -2216,7 +2216,7 @@ Report generating algorithm: N/A
   - 2b2. Use case ends.
 - **3a. A student is not assigned to a team:**
   - 3a1. The system excludes the student from the reminder list (BR-team-assignment-required).
-  - 3a2. The use case continues at step 3 with the remaining students.
+  - 3a2. The use case continues at step 4 with the remaining students.
 - **3b. A student created activities for the previous week and then deleted all of them before the run:**
   - 3b1. The system evaluates the student's WAR as it stands at the time of the run, treats her as not having submitted, and keeps her on the reminder list.
   - 3b2. The use case continues at step 4.
